@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swiggy Login Page</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #fff5ed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .login-box {
+            background-color: white;
+            width: 380px;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            color: #fc8019;
+            font-size: 40px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #282c3f;
+            margin-bottom: 10px;
+        }
+
+        p {
+            text-align: center;
+            color: gray;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: #fc8019;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: #fc8019;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #e86f0c;
+        }
+
+        .terms {
+            font-size: 12px;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        a {
+            color: #fc8019;
+            text-decoration: none;
+        }
+
+        .signup {
+            margin-top: 25px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <div class="logo">Swiggy</div>
+
+        <h2>Login to Swiggy</h2>
+
+        <p>Enter your mobile number to continue</p>
+
+        <form onsubmit="login(event)">
+
+            <input
+                type="tel"
+                id="mobile"
+                placeholder="Enter Mobile Number"
+                maxlength="10"
+                pattern="[0-9]{10}"
+                required
+            >
+
+            <button type="submit">LOGIN</button>
+
+        </form>
+
+        <p class="terms">
+            By clicking on Login, you agree to our
+            <a href="#">Terms & Conditions</a>
+            and <a href="#">Privacy Policy</a>.
+        </p>
+
+        <div class="signup">
+            Don't have an account?
+            <a href="#">Sign Up</a>
+        </div>
+
+    </div>
+
+    <script>
+        function login(event) {
+            event.preventDefault();
+
+            let mobile = document.getElementById("mobile").value;
+
+            if (/^[0-9]{10}$/.test(mobile)) {
+                alert("Login demo successful! OTP authentication is not connected.");
+            } else {
+                alert("Please enter a valid mobile number.");
+            }
+        }
+    </script>
+
+</body>
+</html>
+
